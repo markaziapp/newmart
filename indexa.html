@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#6a1b9a">
+    <title>نیومارت | فروشگاه هوشمند اراک</title>
+    
+    <!-- فونت وزیرمتن -->
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+    <!-- آیکون‌های فونت‌آوسام -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- متغیرهای طراحی (Design Tokens) --- */
+        :root {
+            --primary: #5e35b1;
+            --primary-light: #7e57c2;
+            --primary-dark: #311b92;
+            --accent: #ff6f00;
+            --bg: #f8f9fa;
+            --surface: #ffffff;
+            --text-main: #1a1a1a;
+            --text-muted: #757575;
+            --danger: #d32f2f;
+            --success: #2e7d32;
+            --radius-lg: 24px;
+            --radius-md: 16px;
+            --radius-sm: 10px;
+            --shadow-soft: 0 8px 24px rgba(94, 53, 177, 0.08);
+            --shadow-hover: 0 12px 32px rgba(94, 53, 177, 0.15);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* --- ریست و پایه --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Vazirmatn', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            padding-bottom: 90px;
+            overflow-x: hidden;
+        }
+
+        /* --- هدر شیشه‌ای (Glassmorphism) --- */
+        .app-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(94, 53, 177, 0.9);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            color: white;
+            border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            transition: var(--transition);
+        }
+
+        .header-title {
+            font-size: 1.1rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .header-subtitle {
+            font-size: 0.75rem;
+            opacity: 0.8;
+            display: block;
+            margin-top: 2px;
+        }
+
+        .header-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .header-icon:active {
+            transform: scale(0.9);
+            background: rgba(255,255,255,0.3);
+        }
+
+        /* --- محتوای اصلی --- */
+        main {
+            padding-top: 85px; /* فاصله برای هدر فیکس */
+            padding-bottom: 20px;
+        }
+
+        /* --- بنر تصویر فروشگاه --- */
+        .hero-section {
+            padding: 16px;
+            position: relative;
+        }
+
+        .hero-image-wrapper {
+            position: relative;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+            height: 200px;
+        }
+
+        .hero-image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .hero-image-wrapper:hover img {
+            transform: scale(1.05);
+        }
+
+        .hero-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            color: white;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(46, 125, 50, 0.9);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            backdrop-filter: blur(4px);
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: #fff;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        /* --- تایمر شمارش معکوس --- */
+        .countdown-banner {
+            background: linear-gradient(135deg, var(--danger), #ff5252);
+            color: white;
+            padding: 12px 20px;
+            margin: 0 16px 20px;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 4px 15px rgba(211, 47, 47, 0.3);
+        }
+
+        .countdown-title {
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        .countdown-timer {
+            display: flex;
+            gap: 8px;
+            direction: ltr;
+        }
+
+        .time-box {
+            background: rgba(255,255,255,0.2);
+            padding: 4px 8px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 800;
+            min-width: 35px;
+            text-align: center;
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* --- بخش عناوین --- */
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+            margin-bottom: 16px;
+            margin-top: 24px;
+        }
+
+        .section-title {
+            font-size: 1.1rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .section-title i {
+            color: var(--accent);
+        }
+
+        .see-all {
+            font-size: 0.8rem;
+            color: var(--primary);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        /* --- گرید محصولات --- */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+            padding: 0 16px;
+        }
+
+        .product-card {
+            background: var(--surface);
+            border-radius: var(--radius-md);
+            padding: 16px;
+            box-shadow: var(--shadow-soft);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: var(--transition);
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .product-card:active {
+            transform: scale(0.97);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .discount-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: var(--accent);
+            color: white;
+            font-size: 0.7rem;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 12px;
+            z-index: 2;
+            box-shadow: 0 2px 8px rgba(255, 111, 0, 0.4);
+        }
+
+        .product-icon {
+            font-size: 2.5rem;
+            margin-bottom: 12px;
+            margin-top: 10px;
+            text-align: center;
+        }
+
+        .product-title {
+            font-size: 0.95rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .product-desc {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+            line-height: 1.5;
+        }
+
+        .price-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: auto;
+        }
+
+        .price {
+            font-size: 1rem;
+            font-weight: 800;
+            color: var(--primary-dark);
+        }
+
+        .price-unit {
+            font-size: 0.7rem;
+            font-weight: 400;
+            color: var(--text-muted);
+        }
+
+        .add-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 4px 10px rgba(94, 53, 177, 0.3);
+        }
+
+        .add-btn:active {
+            background: var(--primary-dark);
+            transform: scale(0.9);
+        }
+
+        /* --- کارت‌های اطلاعات تماس --- */
+        .info-card {
+            background: var(--surface);
+            border-radius: var(--radius-md);
+            margin: 0 16px 16px;
+            padding: 20px;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .info-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            padding: 12px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .info-row:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .info-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: #ede7f6;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .info-text h4 {
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .info-text p {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        /* --- نوار پایین (Bottom Navigation) --- */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0 15px;
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.06);
+            z-index: 1000;
+            border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            text-decoration: none;
+            color: var(--text-muted);
+            font-size: 0.7rem;
+            font-weight: 600;
+            transition: var(--transition);
+            position: relative;
+            padding: 0 10px;
+        }
+
+        .nav-item i {
+            font-size: 1.3rem;
+            margin-bottom: 2px;
+            transition: var(--transition);
+        }
+
+        .nav-item.active {
+            color: var(--primary);
+        }
+
+        .nav-item.active i {
+            transform: translateY(-3px);
+        }
+
+        .nav-item.active::after {
+            content: '';
+            position: absolute;
+            top: -8px;
+            width: 20px;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 4px;
+        }
+
+        /* --- دکمه‌های شناور تماس و مسیر --- */
+        .fab-container {
+            position: fixed;
+            bottom: 100px;
+            left: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            z-index: 900;
+        }
+
+        .fab {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.4rem;
+            text-decoration: none;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+            transition: var(--transition);
+        }
+
+        .fab-call {
+            background: var(--success);
+        }
+
+        .fab-route {
+            background: var(--primary);
+        }
+
+        .fab:active {
+            transform: scale(0.9);
+        }
+
+        /* --- نوتیفیکیشن (Toast) --- */
+        .toast {
+            position: fixed;
+            bottom: 100px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--text-main);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        /* --- انیمیشن‌ها --- */
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.2); }
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+
+        .animate-up {
+            animation: slideUp 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+            opacity: 0;
+        }
+
+        /* حالت اسکلتون برای لودینگ */
+        .skeleton {
+            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite;
+            border-radius: var(--radius-md);
+            height: 180px;
+            margin-bottom: 14px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- هدر فیکس -->
+    <header class="app-header" id="mainHeader">
+        <div style="display: flex; align-items: center; gap: 12px;">
+            <div class="header-icon">
+                <i class="fas fa-store"></i>
+            </div>
+            <div>
+                <div class="header-title">نیومارت</div>
+                <span class="header-subtitle">اراک، شهرک نفت</span>
+            </div>
+        </div>
+        <div class="header-icon" onclick="showToast('به زودی...')">
+            <i class="fas fa-search"></i>
+        </div>
+    </header>
+
+    <main>
+        <!-- تصویر فروشگاه -->
+        <section class="hero-section animate-up" style="animation-delay: 0.1s;">
+            <div class="hero-image-wrapper">
+                <!-- ⚠️ لطفا آدرس عکس فروشگاه خود را اینجا قرار دهید -->
+                <img src="https://images.unsplash.com/photo-1578916171728-46686eac8d58?q=80&w=800&auto=format&fit=crop" alt="فروشگاه نیومارت">
+                <div class="hero-overlay">
+                    <div class="status-badge">
+                        <span class="status-dot"></span>
+                        باز است (تا ۲۳:۰۰)
+                    </div>
+                    <h2 style="font-size: 1.3rem; font-weight: 800; margin-bottom: 4px;">خرید بیشتر، قیمت مناسب‌تر!</h2>
+                    <p style="font-size: 0.8rem; opacity: 0.9;">اراک، کوی کارمندان، خیابان مبارزان</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- تایمر شمارش معکوس -->
+        <div class="countdown-banner animate-up" style="animation-delay: 0.2s;">
+            <div class="countdown-title">
+                <i class="fas fa-fire" style="margin-left: 4px;"></i>
+                تخفیف‌های امروز تا:
+            </div>
+            <div class="countdown-timer" id="timer">
+                <div class="time-box" id="hours">00</div>
+                <span>:</span>
+                <div class="time-box" id="minutes">00</div>
+                <span>:</span>
+                <div class="time-box" id="seconds">00</div>
+            </div>
+        </div>
+
+        <!-- عنوان پیشنهادها -->
+        <div class="section-header animate-up" style="animation-delay: 0.3s;">
+            <div class="section-title">
+                <i class="fas fa-bolt"></i>
+                پیشنهادهای داغ
+            </div>
+            <a href="#" class="see-all">مشاهده همه</a>
+        </div>
+
+        <!-- گرید محصولات -->
+        <div class="products-grid" id="productsGrid">
+            <!-- محصول ۱ -->
+            <div class="product-card animate-up" style="animation-delay: 0.35s;" onclick="addToCart('نودل')">
+                <div class="discount-badge">۳ به جای ۲</div>
+                <div class="product-icon">🍜</div>
+                <div class="product-title">نودل</div>
+                <div class="product-desc">نودل بخر، دو تا ببر و سه تا تحویل بگیر!</div>
+                <div class="price-row">
+                    <div class="price">پیشنهاد ویژه</div>
+                    <button class="add-btn"><i class="fas fa-plus"></i></button>
+                </div>
+            </div>
+
+            <!-- محصول ۲ -->
+            <div class="product-card animate-up" style="animation-delay: 0.4s;" onclick="addToCart('ماکارونی')">
+                <div class="discount-badge">تخفیف</div>
+                <div class="product-icon">🍝</div>
+                <div class="product-title">ماکارونی</div>
+                <div class="product-desc">حداکثر ۲ عدد در هر سبد خرید</div>
+                <div class="price-row">
+                    <div class="price">۷۰,۰۰۰ <span class="price-unit">تومان</span></div>
+                    <button class="add-btn"><i class="fas fa-plus"></i></button>
+                </div>
+            </div>
+
+            <!-- محصول ۳ -->
+            <div class="product-card animate-up" style="animation-delay: 0.45s;" onclick="addToCart('مایع ظرفشویی پریل')">
+                <div class="discount-badge">قیمت استثنایی</div>
+                <div class="product-icon">🧴</div>
+                <div class="product-title">مایع ظرفشویی پریل</div>
+                <div class="product-desc">حجم ۷۵۰ میلی‌لیتر</div>
+                <div class="price-row">
+                    <div class="price">۷۵۰ <span class="price-unit">تومان!</span></div>
+                    <button class="add-btn"><i class="fas fa-plus"></i></button>
+                </div>
+            </div>
+
+            <!-- محصول ۴ -->
+            <div class="product-card animate-up" style="animation-delay: 0.5s;" onclick="addToCart('نوشابه پپسی')">
+                <div class="discount-badge">پرفروش</div>
+                <div class="product-icon">🥤</div>
+                <div class="product-title">نوشابه پپسی</div>
+                <div class="product-desc">نوشابه خنک و گوارا</div>
+                <div class="price-row">
+                    <div class="price">۸۹,۰۰۰ <span class="price-unit">تومان</span></div>
+                    <button class="add-btn"><i class="fas fa-plus"></i></button>
+                </div>
+            </div>
+
+            <!-- محصول ۵ -->
+            <div class="product-card animate-up" style="animation-delay: 0.55s;" onclick="addToCart('مایع دستشویی بس')">
+                <div class="discount-badge">بهداشتی</div>
+                <div class="product-icon">🧼</div>
+                <div class="product-title">مایع دستشویی بس</div>
+                <div class="product-desc">مراقبت از دست‌های شما</div>
+                <div class="price-row">
+                    <div class="price">۶۲۰ <span class="price-unit">هزار تومان</span></div>
+                    <button class="add-btn"><i class="fas fa-plus"></i></button>
+                </div>
+            </div>
+
+            <!-- محصول ۶ -->
+            <div class="product-card animate-up" style="animation-delay: 0.6s;" onclick="addToCart('شیر رامک')">
+                <div class="discount-badge">بهترین قیمت</div>
+                <div class="product-icon">🥛</div>
+                <div class="product-title">شیر تتراپک رامک</div>
+                <div class="product-desc">به قیمت تولید!</div>
+                <div class="price-row">
+                    <div class="price">تازه</div>
+                    <button class="add-btn"><i class="fas fa-plus"></i></button>
+                </div>
+            </div>
+        </div>
+
+        <!-- اطلاعات تماس -->
+        <div class="section-header animate-up" style="animation-delay: 0.7s;">
+            <div class="section-title">
+                <i class="fas fa-info-circle"></i>
+                ارتباط با ما
+            </div>
+        </div>
+
+        <div class="info-card animate-up" style="animation-delay: 0.75s;">
+            <div class="info-row">
+                <div class="info-icon"><i class="fas fa-map-marker-alt"></i></div>
+                <div class="info-text">
+                    <h4>آدرس فروشگاه</h4>
+                    <p>اراک، کوی کارمندان، شهرک نفت، خیابان مبارزان</p>
+                </div>
+            </div>
+            <div class="info-row">
+                <div class="info-icon"><i class="fas fa-phone-alt"></i></div>
+                <div class="info-text">
+                    <h4>شماره تماس</h4>
+                    <p><a href="tel:09188642830" style="color: var(--primary); text-decoration: none; font-weight: 700;">۰۹۱۸۸۶۴۲۸۳۰</a></p>
+                </div>
+            </div>
+            <div class="info-row">
+                <div class="info-icon"><i class="fas fa-clock"></i></div>
+                <div class="info-text">
+                    <h4>ساعات کاری</h4>
+                    <p>همه روزه از ۸:۰۰ صبح تا ۲۳:۰۰ شب</p>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- دکمه‌های شناور -->
+    <div class="fab-container">
+        <a href="tel:09188642830" class="fab fab-call" aria-label="تماس">
+            <i class="fas fa-phone"></i>
+        </a>
+        <a href="https://balad.ir/p/فروشگاه-نیومارت_supermarket-458LwOcmdpKhw7" target="_blank" class="fab fab-route" aria-label="مسیریابی">
+            <i class="fas fa-directions"></i>
+        </a>
+    </div>
+
+    <!-- نوار پایین -->
+    <nav class="bottom-nav">
+        <a href="#" class="nav-item active">
+            <i class="fas fa-home"></i>
+            خانه
+        </a>
+        <a href="#productsGrid" class="nav-item">
+            <i class="fas fa-tags"></i>
+            تخفیف‌ها
+        </a>
+        <a href="#" class="nav-item" onclick="showToast('سبد خرید خالی است!')">
+            <i class="fas fa-shopping-bag"></i>
+            سبد خرید
+        </a>
+        <a href="#" class="nav-item" onclick="showToast('به زودی...')">
+            <i class="fas fa-user"></i>
+            پروفایل
+        </a>
+    </nav>
+
+    <!-- نوتیفیکیشن -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle" style="color: #4caf50;"></i>
+        <span id="toastMessage">به سبد خرید اضافه شد</span>
+    </div>
+
+    <script>
+        // --- تایمر شمارش معکوس ---
+        function startCountdown() {
+            // تنظیم زمان پایان (مثلاً ۳ ساعت از الان)
+            const endTime = new Date().getTime() + (3 * 60 * 60 * 1000); 
+
+            const timerInterval = setInterval(() => {
+                const now = new Date().getTime();
+                const distance = endTime - now;
+
+                if (distance < 0) {
+                    clearInterval(timerInterval);
+                    document.getElementById("timer").innerHTML = "پایان یافت!";
+                    return;
+                }
+
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                document.getElementById("hours").innerText = String(hours).padStart(2, '0');
+                document.getElementById("minutes").innerText = String(minutes).padStart(2, '0');
+                document.getElementById("seconds").innerText = String(seconds).padStart(2, '0');
+            }, 1000);
+        }
+
+        // --- نمایش نوتیفیکیشن ---
+        function showToast(message) {
+            const toast = document.getElementById("toast");
+            const toastMessage = document.getElementById("toastMessage");
+            toastMessage.innerText = message;
+            
+            toast.classList.add("show");
+            
+            setTimeout(() => {
+                toast.classList.remove("show");
+            }, 2500);
+        }
+
+        // --- افزودن به سبد خرید (شبیه‌سازی) ---
+        function addToCart(productName) {
+            // افکت لرزش کوچک برای دکمه
+            if (navigator.vibrate) {
+                navigator.vibrate(30);
+            }
+            showToast(`${productName} به سبد خرید اضافه شد!`);
+        }
+
+        // --- تغییر هدر در هنگام اسکرول ---
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('mainHeader');
+            if (window.scrollY > 50) {
+                header.style.background = 'rgba(94, 53, 177, 0.95)';
+                header.style.boxShadow = '0 8px 30px rgba(0,0,0,0.2)';
+                header.style.padding = '10px 20px';
+            } else {
+                header.style.background = 'rgba(94, 53, 177, 0.9)';
+                header.style.boxShadow = '0 4px 20px rgba(0,0,0,0.1)';
+                header.style.padding = '16px 20px';
+            }
+        });
+
+        // --- اجرای توابع در هنگام لود ---
+        document.addEventListener('DOMContentLoaded', () => {
+            startCountdown();
+            
+            // حذف اسکلتون پس از ۱ ثانیه (شبیه‌سازی لود داده‌ها)
+            setTimeout(() => {
+                const skeletons = document.querySelectorAll('.skeleton');
+                skeletons.forEach(s => s.remove());
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
